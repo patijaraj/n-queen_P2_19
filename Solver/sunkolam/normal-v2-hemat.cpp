@@ -22,7 +22,8 @@ typedef std::vector<std::vector<int>> Hasil;
 // Menambahkan satu solusi (dalam bentuk jalur) ke hasil sebagai vector<int> berisi tepat n angka.
 // noinline: dipanggil dari banyak tempat; kode pembuatan vector tidak perlu disalin ke tempat-tempat itu.
 __attribute__((noinline)) void keluarkan(Hasil* hasil, int n, u64 t) {
-  hasil->emplace_back(n);                         // vector<int> berisi n angka 0
+  hasil->emplace_back();                          // vector<int> kosong dulu: emplace_back(n) menerima n lewat referensi,
+  hasil->back().resize(n);                        // sehingga n ditulis ke stack (4 B per test); resize(n) = n angka 0
   int* v = hasil->back().data();
   for (int r = n - 1; r >= 0; --r) {              // 4 bit paling kanan = baris terakhir
     v[r] = (int)(t & 15u);

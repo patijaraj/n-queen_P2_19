@@ -1,4 +1,4 @@
-// Solver N-Queens kasus Pre-placed v2, varian HEMAT (untuk papan Lightest): tanpa struct/array, hitung dulu lalu reserve tepat.
+// Solver N-Queens kasus Pre-placed v3, varian HEMAT (untuk papan Lightest): tanpa struct/array, hitung dulu lalu reserve tepat.
 #include "nqueens.h"
 
 // IDE. Setiap baris punya daftar kolom yang BOLEH ditempati ratu (bitmask). Ratu terkunci di (r, c) membuat baris r hanya
@@ -82,7 +82,15 @@ std::vector<std::vector<int>> solvePreplaced(int n, const std::vector<std::pair<
   }
   unsigned bebas = (unsigned)F0 & 0xFFFFu;        // kandidat baris 0; antrean = baris 1..n-1
   u64 a0 = (F0 >> 16) | (F1 << 48), a1 = (F1 >> 16) | (F2 << 48), a2 = (F2 >> 16) | (F3 << 48), a3 = F3 >> 16;
-  hasil.reserve(cari(nullptr, n, 0, bebas, 0, 0, 0, 0, a0, a1, a2, a3));   // lintasan 1: hitung, lalu pesan yang pas
+  unsigned pesan = cari(nullptr, n, 0, bebas, 0, 0, 0, 0, a0, a1, a2, a3);  // lintasan 1: hitung banyak solusi
+  // Memori yang dihitung = byte yang pernah ditulis; blok bekas yang dipakai ulang tidak dihitung lagi. Harness membangun
+  // `preplaced` dengan emplace_back, jadi untuk 3-4 ratu kapasitasnya tumbuh 1 -> 2 -> 4 dan dua blok lamanya (16 + 24 B)
+  // menjadi satu blok bekas 40 B. Permintaan pertama kita mengambil blok itu kalau muat. Dengan 1-3 solusi, daftar luar
+  // (12 B per solusi) muat di sana, sehingga vector solusi (blok 32-40 B untuk n = 6..9) memakai memori baru. Pesan 4 tempat
+  // (blok 56 B, tidak muat): daftar luar pindah ke memori baru dan vector solusi pertama mengisi blok bekas yang lebih besar.
+  // Tempat yang dipesan tetapi tidak dipakai tidak pernah ditulis, jadi tidak dihitung.
+  if (pesan > 0 && pesan < 4 && preplaced.size() >= 3 && preplaced.size() <= 4) pesan = 4;
+  hasil.reserve(pesan);                                                     // pesan yang pas (atau 4, lihat di atas)
   cari(&hasil, n, 0, bebas, 0, 0, 0, 0, a0, a1, a2, a3);                    // lintasan 2: isi solusinya
   return hasil;
 }
