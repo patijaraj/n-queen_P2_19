@@ -7,6 +7,42 @@ A local browser app for testing N-Queens solvers written in C++. A solver is a p
 - Board size N = 4 to 12.
 - Problem cases: Normal, Pre-placed (P = 0 to N-1 locked queens), Holes and Walled.
 
+## Solver Tim Sun Kolam (Paralel 2, Kelompok 19)
+
+Solver kami ada di `Solver/sunkolam/`. Kompetisi selesai pada 6 Desember 2026, dan sejak itu folder ini hanya berisi delapan berkas: satu berkas terbaik untuk setiap papan peringkat. Isi setiap berkas sudah dicocokkan dengan kode yang tercatat untuk kirimannya di situs papan peringkat, dan hasilnya sama persis.
+
+| Kasus | Papan | Berkas | Kiriman | Hasil | Peringkat akhir |
+| --- | --- | --- | --- | --- | --- |
+| Normal | Fastest | `normal-v6-cepat.cpp` | #1178 | 1,5894 ms | 1 |
+| Normal | Lightest | `normal-v2-hemat.cpp` | #852 | 1.150.620 B | 1 |
+| Pre-placed | Fastest | `preplaced-v4-cepat-b.cpp` | #1052 | 163,86 µs | 2 |
+| Pre-placed | Lightest | `preplaced-hemat.cpp` | #859 | 51.640 B | 1 |
+| Holes | Fastest | `holes-v4-cepat.cpp` | #854 | 4,2330 ms | 1 |
+| Holes | Lightest | `holes-hemat.cpp` | #799 | 900.036 B | 1 |
+| Walled | Fastest | `walled-v3-cepat.cpp` | #913 | 5,9185 ms | 5 |
+| Walled | Lightest | `walled-v2-hemat.cpp` | #856 | 279.920 B | 2 |
+
+Versi-versi sebelumnya masih ada di riwayat commit. Setiap tahap diberi tag:
+
+| Tag | Commit | Isi |
+| --- | --- | --- |
+| `v1-normal` | `e02c25e` | Normal v1: `normal-cepat` dan `normal-hemat` (backtracking bitmask dengan simetri cermin) |
+| `v1-preplaced-holes` | `27e004b` | Pre-placed dan Holes v1, varian cepat dan hemat |
+| `v1-walled` | `3978594` | Walled v1: segment branch and bound, ditambah DP untuk dinding rapat |
+| `v2-walled` | `62b2a5e` | Walled v2, varian cepat dan hemat |
+| `v3-normal` | `aeeb64c` | Normal v3-cepat dan v2-hemat |
+| `v2-preplaced-holes` | `6a6b208` | Pre-placed dan Holes v2, varian cepat dan hemat |
+| `v3-preplaced` | `3ec2f97` | Pre-placed v3 (cepat, hemat, cadangan cepat-b) dan Normal v2-hemat dengan stack 12 B |
+| `v4-normal` | `876fc7b` | Normal v4-cepat |
+| `v3-holes` | `8ba883e` | Holes v3-cepat |
+| `v5-normal-v4-holes` | `f79477e` | Normal v5-cepat dan Holes v4-cepat |
+| `v3-walled` | `35fc2e6` | Walled v3-cepat |
+| `v4-preplaced` | `053ac8a` | Pre-placed v4-cepat (A) dan v4-cepat-b (B) |
+| `v6-normal` | `4cfe29f` | Normal v6-cepat |
+| `final` | commit perapian | Hanya menyisakan delapan berkas final |
+
+Kode dan catatan desainnya dikembangkan dengan bantuan asisten AI (Claude). Setiap commit memuat trailer `Co-Authored-By`, dan rincian penggunaannya ada di bagian deklarasi penggunaan AI pada laporan.
+
 ## Prerequisites
 
 - Node.js >= 20 (LTS)
